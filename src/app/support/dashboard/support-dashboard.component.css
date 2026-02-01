@@ -12,7 +12,7 @@
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  gap: 28px;
 }
 
 .stat-card {
@@ -46,6 +46,37 @@
 }
 
 .tab.active {
-  color: #e91e63;
+  color: var(--violet-main);
   border-bottom: 3px solid #e91e63;
+}
+.stat-box span {
+  color: var(--violet-main);
+}
+
+.tab.active {
+  color: var(--violet-main);
+}
+
+.tab.active::after {
+  background: var(--violet-main);
+}
+.stats-grid {
+  gap: 28px;
+}
+
+.stat-box {
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.stat-box span {
+  font-size: 34px;
+  font-weight: 600;
+}
+
+/* Remove aggressive hover, keep subtle */
+.stat-box:hover {
+  transform: none;
 }

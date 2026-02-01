@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { SupportTicketService } from '../support-ticket.service';
 
 @Component({
   selector: 'app-ticket-detail',
@@ -8,39 +10,46 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule, FormsModule],
   templateUrl: './ticket-detail.component.html'
 })
-export class TicketDetailComponent {
-  showEmail = false;
+export class TicketDetailComponent implements OnInit {
 
+  ticket: any;
+  showEmail = false;
   replyText = '';
 
-  ticket = {
-    aiSummary: {
-      category: 'Billing Issue',
-      severity: 'High',
-      confidence: 0.92,
-      description:
-        'Customer reports incorrect billing amount for last month’s invoice.'
-    },
-    aiInsights: {
-      sentiment: 'Negative',
-      entities: {
-        'Invoice ID': 'INV-45678',
-        'Billing Period': 'December 2025',
-        'Amount Mentioned': '₹8,500'
+  constructor(
+    private route: ActivatedRoute,
+    private ticketService: SupportTicketService
+  ) {}
+
+  ngOnInit(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+
+    this.ticketService.getTicketById(id).subscribe({
+      next: data => {
+        this.ticket = data;
+        console.log('Ticket detail loaded:', data);
       },
-      classificationReason:
-        'Repeated references to invoice amount and billing discrepancies detected.',
-      similarTicketsCount: 3
-    },
-    originalEmail:
-      'Dear team, I have been charged incorrectly for my recent visit. Please look into this issue.'
-  };
+      error: err => {
+        console.error('Ticket detail error', err);
+      }
+    });
+  }
 
   sendReply() {
-    console.log('Reply sent:', this.replyText);
+    this.ticketService
+      .sendReply(this.ticket.id, this.replyText)
+      .subscribe(() => {
+        alert('Reply sent successfully');
+        this.replyText = '';
+      });
   }
 
   updateStatus(status: string) {
-    console.log('Status updated to:', status);
+    this.ticketService
+      .updateStatus(this.ticket.id, status)
+      .subscribe(() => {
+        alert(`Status updated to ${status}`);
+        this.ticket.status = status;
+      });
   }
 }

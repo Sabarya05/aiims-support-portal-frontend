@@ -9,6 +9,6 @@ export const routes: Routes = [
   {
     path: 'support',
     loadChildren: () =>
-      import('./support/support.routes').then(m => m.SUPPORT_ROUTES)
+      import('./support/support.routes').then(m => m.supportRoutes)
   }
 ];

@@ -1,13 +1,17 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-support-dashboard',
-  templateUrl: './support-dashboard.component.html'
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './support-dashboard.component.html',
+  styleUrls: ['./support-dashboard.component.css']
 })
 export class SupportDashboardComponent {
-  activeTab: 'tickets' | 'resolved' = 'tickets';
+  activeTab = 'tickets';
 
-  setTab(tab: 'tickets' | 'resolved') {
+  setTab(tab: string) {
     this.activeTab = tab;
   }
 }

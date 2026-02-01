@@ -1,95 +1,80 @@
-<h2 class="page-title">Ticket Details</h2>
+<div *ngIf="ticket">
 
-<!-- AI Summary -->
-<div class="card">
-  <h3>AI Summary</h3>
+  <!-- AI Summary -->
+  <div class="card">
+    <h3>AI Summary</h3>
 
-  <p><strong>Category:</strong> {{ ticket.aiSummary.category }}</p>
-  <p><strong>Severity:</strong> {{ ticket.aiSummary.severity }}</p>
-  <p><strong>Confidence:</strong> {{ ticket.aiSummary.confidence }}</p>
+    <p><strong>Category:</strong> {{ ticket.aiSummary.category }}</p>
+    <p><strong>Severity:</strong> {{ ticket.aiSummary.severity }}</p>
+    <p><strong>Confidence:</strong> {{ ticket.aiSummary.confidence }}</p>
 
-  <p style="margin-top:10px;">
-    {{ ticket.aiSummary.description }}
-  </p>
-</div>
+    <p style="margin-top:10px;">
+      {{ ticket.aiSummary.description }}
+    </p>
+  </div>
 
-<!-- AI Insights -->
-<div class="card">
-  <h3>AI Insights (Explainability & Context)</h3>
+  <!-- AI Insights -->
+  <div class="card">
+    <h3>AI Insights (Explainability & Context)</h3>
 
-  <p>
-    <strong>Customer Sentiment:</strong>
-    <span
-      [style.color]="ticket.aiInsights.sentiment === 'Negative' ? '#c0392b' : '#27ae60'"
-    >
-      {{ ticket.aiInsights.sentiment }}
-    </span>
-  </p>
+    <p>
+      <strong>Customer Sentiment:</strong>
+      <span
+        [style.color]="ticket.aiInsights.sentiment === 'Negative' ? '#c0392b' : '#27ae60'"
+      >
+        {{ ticket.aiInsights.sentiment }}
+      </span>
+    </p>
 
-  <div style="margin-top:10px;">
-    <strong>Key Details Identified:</strong>
-    <ul style="margin-top:6px; padding-left:20px;">
+    <ul>
       <li *ngFor="let item of ticket.aiInsights.entities | keyvalue">
         {{ item.key }}: {{ item.value }}
       </li>
     </ul>
+
+    <p>
+      <strong>Why classified:</strong><br />
+      {{ ticket.aiInsights.classificationReason }}
+    </p>
+
+    <p>
+      <strong>Related tickets:</strong>
+      {{ ticket.aiInsights.similarTicketsCount }}
+    </p>
   </div>
 
-  <p style="margin-top:10px;">
-    <strong>Why this ticket was classified as {{ ticket.aiSummary.category }}:</strong><br />
-    {{ ticket.aiInsights.classificationReason }}
-  </p>
+  <!-- Original Email -->
+  <div class="card">
+    <h3>Original Email</h3>
 
-  <p style="margin-top:10px;">
-    <strong>Related Past Tickets:</strong>
-    {{ ticket.aiInsights.similarTicketsCount }} similar complaints resolved recently
-  </p>
+    <button (click)="showEmail = !showEmail">
+      {{ showEmail ? 'Hide Full Email' : 'View Full Email' }}
+    </button>
 
-  <p style="margin-top:10px;">
-    <strong>AI Confidence Level:</strong>
-    {{ ticket.aiSummary.confidence }}
-    –
-    <span [style.color]="ticket.aiSummary.confidence >= 0.85 ? '#27ae60' : '#e67e22'">
-      {{ ticket.aiSummary.confidence >= 0.85 ? 'High confidence' : 'Manual review recommended' }}
-    </span>
-  </p>
-</div>
+    <p *ngIf="showEmail">
+      {{ ticket.originalEmail }}
+    </p>
+  </div>
 
-<!-- Original Email -->
-<div class="card">
-  <h3>Original Email</h3>
+  <!-- Reply -->
+  <div class="card">
+    <h3>Reply</h3>
 
-  <button (click)="showEmail = !showEmail" style="margin-bottom:10px;">
-    {{ showEmail ? 'Hide Full Email' : 'View Full Email' }}
-  </button>
+    <textarea
+      rows="5"
+      [(ngModel)]="replyText"
+      placeholder="Edit or approve AI-generated reply..."
+    ></textarea>
 
-  <p *ngIf="showEmail" style="font-size:14px;color:#555;">
-    {{ ticket.originalEmail }}
-  </p>
-</div>
-
-<!-- Reply Section -->
-<div class="card">
-  <h3>Reply</h3>
-
-  <textarea
-    rows="5"
-    style="width:100%; padding:10px;"
-    [(ngModel)]="replyText"
-    placeholder="Edit or approve AI-generated reply..."
-  ></textarea>
-
-  <div style="margin-top:12px;">
     <button (click)="sendReply()">Send Reply</button>
   </div>
-</div>
 
-<!-- Status Update -->
-<div class="card">
-  <h3>Update Status</h3>
+  <!-- Status -->
+  <div class="card">
+    <h3>Update Status</h3>
 
-  <button (click)="updateStatus('In Progress')">Mark In Progress</button>
-  <button style="margin-left:10px;" (click)="updateStatus('Resolved')">
-    Mark Resolved
-  </button>
+    <button (click)="updateStatus('In Progress')">Mark In Progress</button>
+    <button (click)="updateStatus('Resolved')">Mark Resolved</button>
+  </div>
+
 </div>

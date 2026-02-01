@@ -1,27 +1,56 @@
 <div class="login-wrapper">
   <div class="login-card">
-    <h2 class="login-title">Support Agent Login</h2>
+    <h2>
+      {{ isRegister ? 'Support Agent Register' : 'Support Agent Login' }}
+    </h2>
 
+    <!-- USERNAME -->
     <div class="form-group">
-      <label for="username">Username</label>
+      <label>Username</label>
       <input
-        id="username"
         type="text"
-        placeholder="Enter your username"
+        [(ngModel)]="username"
+        placeholder="Enter username"
       />
     </div>
 
-    <div class="form-group">
-      <label for="password">Password</label>
+    <!-- EMAIL (REGISTER ONLY) -->
+    <div class="form-group" *ngIf="isRegister">
+      <label>Email</label>
       <input
-        id="password"
-        type="password"
-        placeholder="Enter your password"
+        type="email"
+        [(ngModel)]="email"
+        placeholder="Enter email"
       />
     </div>
 
-    <button class="login-btn" (click)="login()">
-      Login
+    <!-- PASSWORD -->
+    <div class="form-group">
+      <label>Password</label>
+      <input
+        type="password"
+        [(ngModel)]="password"
+        placeholder="Enter password"
+      />
+    </div>
+<p class="success-text" *ngIf="successMessage">
+  {{ successMessage }}
+</p>
+    <!-- ❌ ERROR MESSAGE (INLINE) -->
+    <p class="error-text" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <!-- SUBMIT -->
+    <button class="login-btn" (click)="submit()" [disabled]="isLoading">
+      {{ isLoading ? 'Please wait...' : (isRegister ? 'Register' : 'Login') }}
     </button>
+
+    <!-- TOGGLE -->
+    <p class="toggle-text" (click)="toggleMode()">
+      {{ isRegister
+        ? 'Already have an account? Login'
+        : 'New support agent? Register' }}
+    </p>
   </div>
 </div>
